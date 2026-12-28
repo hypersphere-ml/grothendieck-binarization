@@ -3,8 +3,9 @@ decay on the matrices and embeddings, batches of 48 windows of 1024 tokens under
 and cosine decay to zero; the state with the best perplexity on validation partition A (scored every 500 steps) is kept.
 
     python train_baseline.py --out baseline.pt
-    python train_baseline.py --evaluate baseline.pt
+    python train_baseline.py --evaluate baseline.pt --record runs/evaluation.json
 """
+
 import argparse
 import json
 import math
@@ -20,15 +21,18 @@ MICRO_BATCH, ACCUMULATION, EVAL_INTERVAL = 12, 4, 500
 
 def lr_multiplier(step, warmup, steps):
     """Linear warmup, then cosine decay to zero."""
-    if step < warmup:
+    if step <= warmup:
         return step / warmup
     return 0.5 * (1.0 + math.cos(math.pi * min(1.0, (step - warmup) / (steps - warmup))))
 
 
 def evaluate(model, splits, device):
     val_a, val_b = data.validation_partitions(splits["validation"])
-    return dict(val_a=data.perplexity(model, val_a, device), val_b=data.perplexity(model, val_b, device),
-                test=data.perplexity(model, splits["test"], device))
+    return dict(
+        val_a=data.perplexity(model, val_a, device),
+        val_b=data.perplexity(model, val_b, device),
+        test=data.perplexity(model, splits["test"], device),
+    )
 
 
 def train(a, splits):
@@ -37,9 +41,14 @@ def train(a, splits):
     torch.manual_seed(a.seed)
     model = gpt.GPT(a.dropout).to(a.device)
     params = list(model.parameters())
-    optimizer = torch.optim.AdamW([{"params": [q for q in params if q.dim() >= 2], "weight_decay": a.weight_decay},
-                                   {"params": [q for q in params if q.dim() < 2], "weight_decay": 0.0}],
-                                  lr=a.lr, betas=(0.9, 0.95))
+    # Apply weight decay to projection matrices and embeddings. Skip biases and norm vectors.
+    matrices = [param for param in params if param.dim() >= 2]
+    vectors = [param for param in params if param.dim() < 2]
+    optimizer = torch.optim.AdamW(
+        [{"params": matrices, "weight_decay": a.weight_decay}, {"params": vectors, "weight_decay": 0.0}],
+        lr=a.lr,
+        betas=(0.9, 0.95),
+    )
     generator = torch.Generator().manual_seed(a.seed)
     best, best_step, kept = math.inf, 0, None
     for step in range(1, a.steps + 1):
@@ -61,29 +70,47 @@ def train(a, splits):
         if ppl < best:
             best, best_step = ppl, step
             kept = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+    if kept is None:
+        raise RuntimeError("No checkpoint had a finite validation perplexity")
     model.load_state_dict(kept)
     return model, best_step
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--out", default="baseline.pt", help="where to save the trained checkpoint (default %(default)s)")
+    p.add_argument(
+        "--out", default="baseline.pt", help="where to save the trained checkpoint (default %(default)s)"
+    )
     p.add_argument("--evaluate", help="score this checkpoint instead of training one")
-    p.add_argument("--record", default="runs/baseline.json",
-                   help="where to write the perplexities (default %(default)s)")
+    p.add_argument(
+        "--record",
+        default="runs/baseline.json",
+        help="write scores here, replacing any previous record (default %(default)s)",
+    )
     p.add_argument("--steps", type=int, default=80_000, help="optimizer steps (default %(default)s)")
     p.add_argument("--lr", type=float, default=3e-4, help="the peak learning rate (default %(default)s)")
     p.add_argument("--warmup", type=int, default=500, help="warmup steps (default %(default)s)")
     p.add_argument("--dropout", type=float, default=0.1, help="(default %(default)s)")
-    p.add_argument("--weight_decay", type=float, default=0.3,
-                   help="on the matrices and embeddings (default %(default)s)")
-    p.add_argument("--seed", type=int, default=2001, help="initialization and batch order (default %(default)s)")
+    p.add_argument(
+        "--weight_decay", type=float, default=0.3, help="on the matrices and embeddings (default %(default)s)"
+    )
+    p.add_argument(
+        "--seed", type=int, default=2001, help="initialization, dropout and batch order (default %(default)s)"
+    )
     p.add_argument("--data", default="data", help="the token cache (default %(default)s)")
     p.add_argument("--device", default="cuda")
     a = p.parse_args()
 
-    if not a.evaluate and Path(a.out).exists():
-        p.error(f"{a.out} exists; choose another --out")
+    if not a.evaluate:
+        if a.steps <= 0 or a.warmup < 0:
+            p.error("Training requires positive --steps and nonnegative --warmup")
+        if Path(a.out).resolve() == Path(a.record).resolve():
+            p.error("--record and --out must name different files")
+        if Path(a.out).exists():
+            p.error(f"{a.out} exists; choose another --out")
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    elif Path(a.evaluate).resolve() == Path(a.record).resolve():
+        p.error("--record would overwrite the checkpoint being evaluated")
     splits = data.load(a.data)
     if a.evaluate:
         result = evaluate(gpt.load(a.evaluate, a.device), splits, a.device)

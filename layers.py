@@ -1,5 +1,6 @@
 """The random matrices G of Section 2, our hypersphere binarized layer f_G of Section 3.1, and the scalar quantization of
 Section 3.5, each applied to the 48 linear layers of the transformer blocks (model.body, the "body layers")."""
+
 import math
 
 import torch
@@ -10,6 +11,7 @@ from model import body
 
 
 # The constructions of G, an N x n matrix with N = b n. Each is a module that maps t to t G^T.
+
 
 def fwht(x):
     """Unnormalized Walsh-Hadamard transform (Sylvester's matrix) along the last dimension, whose length is a power of 2."""
@@ -40,7 +42,13 @@ class HadamardBlocks(nn.Module):
     def __init__(self, n, b, device):
         super().__init__()
         self.N = b * n
+        if n <= 0 or b <= 0:
+            raise ValueError("Hadamard width and block count must be positive")
         self.paley = (n & (n - 1)) != 0
+        if self.paley:
+            size, remainder = divmod(n, 12)
+            if remainder or size & (size - 1):
+                raise ValueError("Expected a power of two or 12 times a power of two")
         self.register_buffer("H12", paley12().to(device) if self.paley else None)
         self.register_buffer("signs", torch.sign(torch.randn(b, n, device=device)))
 
@@ -59,7 +67,9 @@ class OrthogonalBlocks(nn.Module):
         super().__init__()
         self.N = b * n
         Q, R = torch.linalg.qr(torch.randn(b, n, n, device=device))
-        self.register_buffer("Q", Q * torch.sign(torch.diagonal(R, dim1=-2, dim2=-1)).unsqueeze(-2))  # Haar, not just QR
+        self.register_buffer(
+            "Q", Q * torch.sign(torch.diagonal(R, dim1=-2, dim2=-1)).unsqueeze(-2)
+        )  # Haar, not just QR
 
     def forward(self, t):
         return torch.einsum("...m,knm->...kn", t, self.Q).flatten(-2)
@@ -95,13 +105,17 @@ class HypersphereLinear(nn.Module):
 
     def estimate(self, x_hat):
         """(1/N) sign(W G^T) sign(G x_hat), which approximates (2/pi) arcsin(W_hat x_hat)."""
+        # These matrix products follow training autocast. Evaluation runs in FP32.
         return torch.sign(self.G(x_hat)) @ torch.sign(self.G(self.weight)).T / self.G.N
 
     def forward(self, x):
         x_norm = x.norm(dim=-1, keepdim=True)
         bias = 0 if self.bias is None else self.bias
         with torch.no_grad():
-            y = x_norm * (self.D * torch.sin(self.estimate(x / x_norm.clamp_min(1e-8)) * torch.pi / 2.0)) + bias
+            y = (
+                x_norm * (self.D * torch.sin(self.estimate(x / x_norm.clamp_min(1e-8)) * torch.pi / 2.0))
+                + bias
+            )
         W_hat = self.weight / self.weight.norm(dim=1, keepdim=True).clamp_min(1e-8)
         surrogate = self.D * F.linear(x, W_hat) + bias
         # The value y and the gradient of the surrogate. (y + surrogate) - surrogate is not exactly y in floating point; the
@@ -111,7 +125,7 @@ class HypersphereLinear(nn.Module):
 
 def binarize(model, construction, b, seed):
     """Replace each layer of model.body (the 48 linear layers of this repository's GPT) by f_G with N = b n; the G are drawn
-    in block order after torch.manual_seed(seed)."""
+    in block order on the model device after torch.manual_seed(seed). CPU and CUDA draws differ."""
     torch.manual_seed(seed)
     for name, linear in body(model):
         G = CONSTRUCTIONS[construction](linear.in_features, b, linear.weight.device)
@@ -119,14 +133,17 @@ def binarize(model, construction, b, seed):
 
 
 # Scalar quantization. The spacing s is the least-squares one among s = f max|v| / 2^(b-1), f from these candidates.
-WEIGHT_FRACTIONS = torch.linspace(0.1, 1.0, 64).tolist()     # per row of W
-INPUT_FRACTIONS = torch.linspace(0.3, 1.0, 8).tolist()       # per input vector
+WEIGHT_FRACTIONS = torch.linspace(0.1, 1.0, 64).tolist()  # per row of W
+INPUT_FRACTIONS = torch.linspace(0.3, 1.0, 8).tolist()  # per input vector
 
 
 @torch.no_grad()
 def round_scalar(v, bits, fractions):
     """Round each row of v to the nearest of the levels +-s(k - 1/2), k = 1, ..., 2^(b-1), with the spacing s that
-    minimizes the squared error: s = 2 mean|v| at one bit, otherwise the best candidate. Returns the rounded v and s."""
+    minimizes the squared error: s = 2 mean|v| at one bit, otherwise the best candidate.
+
+    At one bit torch.sign leaves exact zeros at zero. For wider grids a tie
+    keeps the first candidate. Return the rounded values and the spacing s."""
     v = v.float()
     if bits == 1:
         s = 2.0 * v.abs().mean(dim=-1, keepdim=True).clamp_min(1e-9)
@@ -142,7 +159,11 @@ def round_scalar(v, bits, fractions):
             best = q, s, err
         else:
             take = err < best[2]
-            best = torch.where(take, q, best[0]), torch.where(take, s, best[1]), torch.where(take, err, best[2])
+            best = (
+                torch.where(take, q, best[0]),
+                torch.where(take, s, best[1]),
+                torch.where(take, err, best[2]),
+            )
     return best[0], best[1]
 
 
@@ -156,7 +177,7 @@ class ClippedIdentity(torch.autograd.Function):
 
     @staticmethod
     def backward(ctx, grad):
-        inside, = ctx.saved_tensors
+        (inside,) = ctx.saved_tensors
         return grad * inside.to(grad.dtype), None, None
 
 
@@ -169,7 +190,7 @@ class ScalarLinear(nn.Module):
     def __init__(self, linear, bits, rotation=None):
         super().__init__()
         self.weight, self.bias, self.bits, self.rotation = linear.weight, linear.bias, bits, rotation
-        self.cache = None      # the rounded weights, recomputed only when the weights change
+        self.cache = None  # the rounded weights, recomputed only when the weights change
 
     def rotate(self, t):
         if self.rotation is None:

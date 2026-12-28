@@ -1,0 +1,652 @@
+[
+ {
+  "method": "sign:b=1:D=frozen",
+  "b": 1,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 80.2488839269974,
+  "test": 73.14054458487655
+ },
+ {
+  "method": "sign:b=1:D=frozen",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 73.82782020563596,
+  "test": 66.86979796780645
+ },
+ {
+  "method": "sign:b=1:D=frozen",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1338,
+  "selected_step": 1550,
+  "val_b": 74.4975673522748,
+  "test": 67.29350708218325
+ },
+ {
+  "method": "sign:b=1:D=frozen",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1339,
+  "selected_step": 1600,
+  "val_b": 73.46763301551772,
+  "test": 66.98276780584644
+ },
+ {
+  "method": "sign:b=1:D=frozen",
+  "b": 1,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 79.48811589365745,
+  "test": 72.6895130922942
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1550,
+  "val_b": 82.30620728345298,
+  "test": 74.84767737051708
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.03,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 74.04262914989718,
+  "test": 67.04892728691472
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.03,
+  "seed": 1338,
+  "selected_step": 1600,
+  "val_b": 73.7745834504223,
+  "test": 66.91376300103147
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.03,
+  "seed": 1339,
+  "selected_step": 1550,
+  "val_b": 73.37809093578261,
+  "test": 66.93668678492882
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.1,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 74.38064390830615,
+  "test": 67.19243575604324
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.3,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 75.13734640878494,
+  "test": 67.9403494418703
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 80.14451204360627,
+  "test": 72.69602440229535
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 3.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 92.31411137220536,
+  "test": 84.04525280106915
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 10.0,
+  "seed": 1337,
+  "selected_step": 400,
+  "val_b": 150.42890858781166,
+  "test": 140.68310239922806
+ },
+ {
+  "method": "sign:b=1:D=learned",
+  "b": 1,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 94.80097477986763,
+  "test": 86.77430197045257
+ },
+ {
+  "method": "sign:b=2:D=frozen",
+  "b": 2,
+  "lr": 0.0001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 44.53542240347237,
+  "test": 40.35395101215004
+ },
+ {
+  "method": "sign:b=2:D=frozen",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 39.92247343250715,
+  "test": 36.063291547421464
+ },
+ {
+  "method": "sign:b=2:D=frozen",
+  "b": 2,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 39.555898625068416,
+  "test": 35.699587323817006
+ },
+ {
+  "method": "sign:b=2:D=frozen",
+  "b": 2,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1338,
+  "selected_step": 1600,
+  "val_b": 39.64973478014756,
+  "test": 35.60167513244848
+ },
+ {
+  "method": "sign:b=2:D=frozen",
+  "b": 2,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1339,
+  "selected_step": 1600,
+  "val_b": 39.639598126080045,
+  "test": 35.7445020573411
+ },
+ {
+  "method": "sign:b=2:D=frozen",
+  "b": 2,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 41.85673971771663,
+  "test": 37.90643549916508
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1550,
+  "val_b": 45.0201149304826,
+  "test": 40.89036087565572
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 0.03,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 39.90832061481389,
+  "test": 36.12989572359441
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 0.03,
+  "seed": 1338,
+  "selected_step": 1550,
+  "val_b": 40.055109091873796,
+  "test": 36.04700208513305
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 0.03,
+  "seed": 1339,
+  "selected_step": 1550,
+  "val_b": 39.7786617369996,
+  "test": 36.17921700858396
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 0.1,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 39.997338327201,
+  "test": 36.23699154748574
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 0.3,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 40.13116626084389,
+  "test": 36.37501249481481
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 40.860711117559376,
+  "test": 36.97009518242768
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 3.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 43.016446837613756,
+  "test": 38.683799067462424
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.0003,
+  "mult": 10.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 46.617709146592695,
+  "test": 42.21539831114229
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.001,
+  "mult": 0.03,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 39.45223486804556,
+  "test": 35.73980889601481
+ },
+ {
+  "method": "sign:b=2:D=learned",
+  "b": 2,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 41.68967849632597,
+  "test": 37.76039189865174
+ },
+ {
+  "method": "sign:b=3:D=frozen",
+  "b": 3,
+  "lr": 0.0001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1500,
+  "val_b": 33.00649930336993,
+  "test": 29.985687810209726
+ },
+ {
+  "method": "sign:b=3:D=frozen",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 30.9558063279134,
+  "test": 28.16986124862297
+ },
+ {
+  "method": "sign:b=3:D=frozen",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1338,
+  "selected_step": 1550,
+  "val_b": 31.129859613143473,
+  "test": 28.24327567488494
+ },
+ {
+  "method": "sign:b=3:D=frozen",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1339,
+  "selected_step": 1550,
+  "val_b": 30.907308698982373,
+  "test": 28.199235073676743
+ },
+ {
+  "method": "sign:b=3:D=frozen",
+  "b": 3,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 31.615743682040762,
+  "test": 28.653247738315024
+ },
+ {
+  "method": "sign:b=3:D=frozen",
+  "b": 3,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 33.88296892548208,
+  "test": 30.610201663332553
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 33.14520971579904,
+  "test": 30.14861349628086
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 0.03,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 30.96378265813269,
+  "test": 28.174096454420447
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 0.03,
+  "seed": 1338,
+  "selected_step": 1550,
+  "val_b": 31.274151432253028,
+  "test": 28.24762956590814
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 0.03,
+  "seed": 1339,
+  "selected_step": 1600,
+  "val_b": 30.970710726647766,
+  "test": 28.18171968016158
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 0.1,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 31.07428595773694,
+  "test": 28.20593132085491
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 0.3,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 31.12993371384964,
+  "test": 28.27058067527558
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 31.5243459226903,
+  "test": 28.632878327359787
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 3.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 32.609980723098374,
+  "test": 29.653856370781952
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.0003,
+  "mult": 10.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 34.634881464580346,
+  "test": 31.365332981213154
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 32.72626932535034,
+  "test": 29.63616364813872
+ },
+ {
+  "method": "sign:b=3:D=learned",
+  "b": 3,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 35.88564006667692,
+  "test": 32.488996967489506
+ },
+ {
+  "method": "wbab:b=1:rot=1",
+  "b": 1,
+  "lr": 0.0001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1550,
+  "val_b": 97.27121455726697,
+  "test": 89.62966662251696
+ },
+ {
+  "method": "wbab:b=1:rot=1",
+  "b": 1,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 66.02330701733808,
+  "test": 59.579999484065326
+ },
+ {
+  "method": "wbab:b=1:rot=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 63.75606214109546,
+  "test": 57.326987256189554
+ },
+ {
+  "method": "wbab:b=1:rot=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1338,
+  "selected_step": 1600,
+  "val_b": 63.15736848353809,
+  "test": 57.224917825525765
+ },
+ {
+  "method": "wbab:b=1:rot=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1339,
+  "selected_step": 1600,
+  "val_b": 63.271922329384054,
+  "test": 57.24483780551301
+ },
+ {
+  "method": "wbab:b=1:rot=1",
+  "b": 1,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 156.18766927512726,
+  "test": 146.6276131871676
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.0001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 88.21885089764453,
+  "test": 80.39508032563218
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.0003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 62.28545491454126,
+  "test": 56.091203424115264
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.1,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 65.67661409597811,
+  "test": 59.28388255121058
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 0.3,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 61.823480964305695,
+  "test": 56.17216015097794
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 60.869393132708275,
+  "test": 54.89268617280526
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1338,
+  "selected_step": 1600,
+  "val_b": 60.65640992842415,
+  "test": 54.600680312619055
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 1.0,
+  "seed": 1339,
+  "selected_step": 1600,
+  "val_b": 61.10750297415452,
+  "test": 55.0847316141819
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 3.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 62.17500094180003,
+  "test": 56.05928527147803
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.001,
+  "mult": 10.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 68.55374840639531,
+  "test": 61.69165100280561
+ },
+ {
+  "method": "wbab:b=1:rot=1:lit=1",
+  "b": 1,
+  "lr": 0.003,
+  "mult": 1.0,
+  "seed": 1337,
+  "selected_step": 1600,
+  "val_b": 75.765992031888,
+  "test": 70.07367416907456
+ }
+]

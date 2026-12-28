@@ -1,12 +1,13 @@
 """WikiText-103 as GPT-2 tokens, the two partitions of the validation split, and perplexity."""
+
 import math
 from pathlib import Path
 
 import numpy as np
 import torch
 
-BLOCK = 1024           # context length, and the window length of every perplexity
-VAL_A_WINDOWS = 120    # partition A of the validation split: its first 120 windows; partition B: the rest
+BLOCK = 1024  # context length, and the window length of every perplexity
+VAL_A_WINDOWS = 120  # partition A of the validation split: its first 120 windows; partition B: the rest
 TOKENS = {"train": 119_721_489, "validation": 251_048, "test": 287_644}
 
 
@@ -17,6 +18,7 @@ def load(cache="data"):
     if not all(p.exists() for p in paths.values()):
         import tiktoken
         from datasets import load_dataset
+
         encoder = tiktoken.get_encoding("gpt2")
         dataset = load_dataset("wikitext", "wikitext-103-raw-v1")
         Path(cache).mkdir(parents=True, exist_ok=True)
@@ -31,14 +33,21 @@ def load(cache="data"):
 
 
 def validation_partitions(validation):
-    """(A, B): A holds the first VAL_A_WINDOWS windows, B the remaining ones."""
-    return validation[:VAL_A_WINDOWS * BLOCK + 1], validation[VAL_A_WINDOWS * BLOCK:]
+    """Split by scored targets. A's last target is B's first input.
+
+    A needs one extra token to supply the last next-token target. No target
+    position is scored in both partitions.
+    """
+    return validation[: VAL_A_WINDOWS * BLOCK + 1], validation[VAL_A_WINDOWS * BLOCK :]
 
 
 def batch(tokens, size, generator, device):
     """`size` windows at uniformly random positions (with replacement): inputs and next-token targets."""
+    # Preserve the original exclusive upper bound, which skips the last possible start.
     starts = torch.randint(0, len(tokens) - BLOCK - 1, (size,), generator=generator).tolist()
-    windows = torch.from_numpy(np.stack([tokens[i:i + BLOCK + 1] for i in starts]).astype(np.int64)).to(device)
+    windows = torch.from_numpy(np.stack([tokens[i : i + BLOCK + 1] for i in starts]).astype(np.int64)).to(
+        device
+    )
     return windows[:, :-1], windows[:, 1:]
 
 
@@ -49,7 +58,8 @@ def perplexity(model, tokens, device):
     model.eval()
     losses = []
     for i in range(0, len(tokens) - BLOCK, BLOCK):
-        window = torch.from_numpy(tokens[i:i + BLOCK + 1].astype(np.int64)).to(device)
+        window = torch.from_numpy(tokens[i : i + BLOCK + 1].astype(np.int64)).to(device)
         losses.append(model(window[None, :-1], window[None, 1:]).item())
     mean = sum(losses) / len(losses)
+    # Avoid float64 overflow. The reported protocol also treats a NaN loss as infinite.
     return math.exp(mean) if mean < 709 else math.inf
